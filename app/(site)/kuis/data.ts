@@ -132,4 +132,69 @@ export const defaultQuestions: QuizQuestion[] = [
     ],
     answer: 1,
   },
+  {
+    question: {
+      id: "Tepung apa yang umumnya digunakan sebagai bahan pengikat adonan Batagor agar kenyal?",
+      en: "Which flour is commonly used as a binder in Batagor dough for a chewy texture?",
+    },
+    options: [
+      { id: "Tepung beras", en: "Rice flour" },
+      { id: "Tepung tapioka / sagu", en: "Tapioca / Sago flour" },
+      { id: "Tepung jagung (maizena)", en: "Cornstarch" },
+      { id: "Tepung terigu", en: "Wheat flour" },
+    ],
+    answer: 1,
+  },
+  {
+    question: {
+      id: "Selain tahu, kulit apa yang sering digunakan untuk membungkus adonan Batagor goreng?",
+      en: "Besides tofu, what wrapper is commonly used for fried Batagor?",
+    },
+    options: [
+      { id: "Kulit lumpia", en: "Spring roll skin" },
+      { id: "Kulit risoles", en: "Rissole skin" },
+      { id: "Kulit pangsit", en: "Wonton skin" },
+      { id: "Kulit kebab", en: "Tortilla wrap" },
+    ],
+    answer: 2,
+  },
+  {
+    question: {
+      id: "Perasan jeruk apa yang paling sering ditambahkan ke atas bumbu kacang Batagor agar segar?",
+      en: "Which citrus juice is commonly squeezed over Batagor peanut sauce for freshness?",
+    },
+    options: [
+      { id: "Jeruk limau", en: "Key lime" },
+      { id: "Jeruk bali", en: "Pomelo" },
+      { id: "Jeruk keprok", en: "Tangerine" },
+      { id: "Jeruk manis", en: "Sweet orange" },
+    ],
+    answer: 0,
+  },
+  {
+    question: {
+      id: "Siapa nama penjual yang dikenal luas sebagai salah satu pelopor Batagor di Bandung?",
+      en: "Who is widely known as one of the pioneers of Batagor in Bandung?",
+    },
+    options: [
+      { id: "Haji Isan", en: "Haji Isan" },
+      { id: "Haji Mamat", en: "Haji Mamat" },
+      { id: "Mang Ujang", en: "Mang Ujang" },
+      { id: "Pak Joko", en: "Pak Joko" },
+    ],
+    answer: 0,
+  },
+  {
+    question: {
+      id: "Varian Batagor apa yang disajikan bersama kuah kaldu hangat gurih?",
+      en: "Which Batagor variant is served with warm savory broth?",
+    },
+    options: [
+      { id: "Batagor Kering", en: "Dry Batagor" },
+      { id: "Batagor Kuah", en: "Soupy Batagor" },
+      { id: "Batagor Bakar", en: "Grilled Batagor" },
+      { id: "Batagor Crispy", en: "Crispy Batagor" },
+    ],
+    answer: 1,
+  },
 ];

@@ -19,18 +19,24 @@ export interface FeaturedVariant {
   alt: string;
 }
 
-export const featuredVariant: FeaturedVariant = {
-  badge: { id: "Varian Utama", en: "Main Variant" },
-  title: { id: "Batagor Goreng (Original)", en: "Fried Batagor (Original)" },
-  text: {
-    id: "Versi paling klasik dan paling banyak dicari. Tahu, kulit pangsit, dan siomay ikan digoreng kering hingga renyah keemasan, lalu disiram saus kacang kental dan kecap manis. Biasanya disantap dengan tambahan perasan jeruk limau dan sambal.",
-    en: "The most classic and popular version. Tofu, wonton skin, and fish dumplings are deep-fried until golden and crispy, then topped with thick peanut sauce and sweet soy sauce, usually finished with a squeeze of lime and chili sauce.",
+// Varian Utama dibuat array agar mudah menambah kartu baru (cukup tambah objek di dalam array ini)
+export const featuredVariants: FeaturedVariant[] = [
+  {
+    badge: { id: "Varian Utama", en: "Main Variant" },
+    title: { id: "Batagor Goreng (Original)", en: "Fried Batagor (Original)" },
+    text: {
+      id: "Versi paling klasik dan paling banyak dicari. Tahu, kulit pangsit, dan siomay ikan digoreng kering hingga renyah keemasan, lalu disiram saus kacang kental dan kecap manis. Biasanya disantap dengan tambahan perasan jeruk limau dan sambal.",
+      en: "The most classic and popular version. Tofu, wonton skin, and fish dumplings are deep-fried until golden and crispy, then topped with thick peanut sauce and sweet soy sauce, usually finished with a squeeze of lime and chili sauce.",
+    },
+    img: "/images/batagor-original.jpeg",
+    w: 520,
+    h: 367,
+    alt: "Batagor Goreng Klasik",
   },
-  img: "/images/batagor-original.jpeg",
-  w: 520,
-  h: 367,
-  alt: "Batagor Goreng Klasik",
-};
+];
+
+// Fallback untuk menjaga kompatibilitas jika ada file lain yang memanggil featuredVariant tunggal
+export const featuredVariant: FeaturedVariant = featuredVariants[0];
 
 export const variants: Variant[] = [
   {
