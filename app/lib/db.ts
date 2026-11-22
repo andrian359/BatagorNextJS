@@ -92,10 +92,10 @@ async function replaceQuestionsInDatabase(questions: QuizQuestion[]) {
     }
   }
 
-  await prisma.$transaction(async (transaction) => {
-    await transaction.quizQuestion.deleteMany();
-    for (const question of questions) {
-      await transaction.quizQuestion.create({
+  await prisma.quizQuestion.deleteMany();
+  await Promise.all(
+    questions.map((question) =>
+      prisma.quizQuestion.create({
         data: {
           questionId: question.question.id.trim(),
           questionEn: question.question.en.trim(),
@@ -108,11 +108,10 @@ async function replaceQuestionsInDatabase(questions: QuizQuestion[]) {
             })),
           },
         },
-      });
-    }
-  });
+      }),
+    ),
+  );
 }
-
 export async function replaceQuestions(questions: QuizQuestion[]) {
   await replaceQuestionsInDatabase(questions);
 }
