@@ -139,6 +139,20 @@ export const recipes: Record<RecipeKey, Recipe> = {
           en: "Heat a generous amount of cooking oil over medium heat. Add the steamed and cooled tofu and dumplings, frying while occasionally turning so they cook evenly. Remove once golden brown and crispy, then drain on paper towels before cutting and serving with peanut sauce.",
         },
       },
+       {
+        title: {
+          id: "Menyajikan Batagor",
+          en: "Serving Batagor",
+        },
+        short: {
+          id: "Tata di piring dan siram saus kacang.",
+          en: "Arrange on a plate and drizzle with peanut sauce.",
+        },
+        detail: {
+          id: "Potong batagor sesuai selera, tata di piring, lalu siram saus kacang kental dan beri perasan jeruk limau segar.",
+          en: "Cut the batagor to your preference, arrange on a plate, then drizzle with thick peanut sauce and add fresh lime juice.",
+        },
+      },
     ],
   },
   ayam: {

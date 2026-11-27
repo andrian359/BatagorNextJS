@@ -117,15 +117,12 @@
   display: flex;
   gap: 1.25rem;
   overflow-x: auto;
-  scroll-behavior: smooth;
-  scroll-snap-type: x mandatory;
   padding-bottom: 1.25rem;
   position: relative;
   top: var(--posisi-jenis-kartu);
   -webkit-overflow-scrolling: touch;
 }
 
-/* KUNCI: Tepat 4 kartu tanpa ada yang terpotong di desktop */
 .variant-card {
   flex: 0 0 calc((100% - (3 * 1.25rem)) / 4);
   width: calc((100% - (3 * 1.25rem)) / 4);

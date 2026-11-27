@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { L } from "../../components/LanguageProvider";
-import { featuredVariant, variants } from "./data";
+import { featuredVariants, variants } from "./data";
 
 export default function Jenis() {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -25,29 +25,33 @@ export default function Jenis() {
           <L id="Jenis-Jenis Batagor" en="Types of Batagor" />
         </h2>
 
-        <div className="jenis-top">
-          <div className="jenis-top-media">
-            <Image
-              className="jenis-top-photo"
-              src={featuredVariant.img}
-              alt={featuredVariant.alt}
-              width={featuredVariant.w}
-              height={featuredVariant.h}
-              sizes="(max-width: 768px) 100vw, 440px"
-              priority
-            />
-          </div>
-          <div className="jenis-top-text">
-            <span className="jenis-top-badge">
-              <L {...featuredVariant.badge} />
-            </span>
-            <h3>
-              <L {...featuredVariant.title} />
-            </h3>
-            <p>
-              <L {...featuredVariant.text} />
-            </p>
-          </div>
+        <div className="jenis-top-list">
+          {featuredVariants.map((fv, idx) => (
+            <div className="jenis-top" key={idx}>
+              <div className="jenis-top-media">
+                <Image
+                  className="jenis-top-photo"
+                  src={fv.img}
+                  alt={fv.alt}
+                  width={fv.w}
+                  height={fv.h}
+                  sizes="(max-width: 768px) 100vw, 440px"
+                  priority={idx === 0}
+                />
+              </div>
+              <div className="jenis-top-text">
+                <span className="jenis-top-badge">
+                  <L {...fv.badge} />
+                </span>
+                <h3>
+                  <L {...fv.title} />
+                </h3>
+                <p>
+                  <L {...fv.text} />
+                </p>
+              </div>
+            </div>
+          ))}
         </div>
 
         <div className="variant-header-row">
@@ -77,6 +81,7 @@ export default function Jenis() {
               aria-label="Geser ke kanan"
               onClick={() => scroll("right")}
             >
+              →
             </button>
           </div>
         </div>

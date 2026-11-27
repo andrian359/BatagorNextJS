@@ -34,8 +34,6 @@ export const featuredVariants: FeaturedVariant[] = [
     alt: "Batagor Goreng Klasik",
   },
 ];
-
-// Fallback untuk menjaga kompatibilitas jika ada file lain yang memanggil featuredVariant tunggal
 export const featuredVariant: FeaturedVariant = featuredVariants[0];
 
 export const variants: Variant[] = [
@@ -100,17 +98,6 @@ export const variants: Variant[] = [
     h: 388,
     alt: "Batagor Mini",
     title: { id: "Batagor Mini", en: "Mini Batagor" },
-    text: {
-      id: "Dibuat dalam ukuran kecil seperti cocktail, cocok sebagai camilan pesta atau teman arisan.",
-      en: "Made in small, bite-sized portions like cocktail snacks, perfect for parties or casual gatherings.",
-    },
-  },
-  {
-    img: "/images/wawaw.webp",
-    w: 388,
-    h: 388,
-    alt: "Batagor Ujian",
-    title: { id: "Batagor Ujian", en: "Test Batagor" },
     text: {
       id: "Dibuat dalam ukuran kecil seperti cocktail, cocok sebagai camilan pesta atau teman arisan.",
       en: "Made in small, bite-sized portions like cocktail snacks, perfect for parties or casual gatherings.",
