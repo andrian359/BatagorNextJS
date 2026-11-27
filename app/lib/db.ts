@@ -115,7 +115,6 @@ async function replaceQuestionsInDatabase(questions: QuizQuestion[]) {
     { timeout: 20000, maxWait: 10000 },
   );
 }
-
 export async function replaceQuestions(questions: QuizQuestion[]) {
   await replaceQuestionsInDatabase(questions);
 }

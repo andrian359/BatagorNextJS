@@ -198,6 +198,7 @@ function AdminEditor({ onLogout }: { onLogout: () => void }) {
 
   const [content, setContent] = useState<Record<ContentKey, Bi>>(loadContent);
   const [contentStatus, setContentStatus] = useState<Status>(noStatus);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
 
   useEffect(() => {
     fetchQuestions()
@@ -280,8 +281,7 @@ function AdminEditor({ onLogout }: { onLogout: () => void }) {
 
   const handleDeleteQuestion = async () => {
     if (creating || questions.length <= 1) return;
-    if (!window.confirm("Hapus pertanyaan ini?")) return;
-
+    setShowDeleteModal(false);
     const next = questions.filter((_, i) => i !== editingIndex);
     try {
       const saved = await saveQuestions(next);
@@ -517,7 +517,7 @@ function AdminEditor({ onLogout }: { onLogout: () => void }) {
                       ? "Kuis harus memiliki minimal satu soal"
                       : "Hapus soal ini"
                   }
-                  onClick={handleDeleteQuestion}
+                  onClick={() => setShowDeleteModal(true)}
                 >
                   Hapus soal
                 </button>
@@ -743,6 +743,42 @@ function AdminEditor({ onLogout }: { onLogout: () => void }) {
           </div>
         </div>
       )}
-    </div>
+     {showDeleteModal && (
+        <div
+          className="modal-backdrop"
+          onClick={() => setShowDeleteModal(false)}
+        >
+          <div
+            className="modal-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="delete-modal-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 id="delete-modal-title">Hapus soal ini?</h2>
+            <p>
+              Soal yang sudah dihapus tidak dapat dikembalikan. Yakin ingin
+              melanjutkan?
+            </p>
+            <div className="modal-actions">
+              <button
+                className="button-secondary"
+                type="button"
+                onClick={() => setShowDeleteModal(false)}
+              >
+                Batal
+              </button>
+              <button
+                className="button-logout-confirm"
+                type="button"
+                onClick={handleDeleteQuestion}
+              >
+                Ya, Hapus
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+</div>
   );
 }
