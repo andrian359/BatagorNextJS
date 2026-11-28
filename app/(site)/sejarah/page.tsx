@@ -1,11 +1,19 @@
 import Image from "next/image";
 import { C, L } from "../../components/LanguageProvider";
-import { historyNarrative, timeline } from "./data";
+import { aboutHighlights, aboutNarrative, historyNarrative, timeline } from "./data";
+import "./page.css";
+
+const timelineIcons = [
+  "/images/timeline-1970.png",
+  "/images/timeline-1980.png",
+  "/images/timeline-1990.png",
+  "/images/timeline-2000.png",
+  "/images/timeline-kini.png",
+];
 
 export default function Sejarah() {
   return (
     <section id="sejarah" className="page active">
-      {/* Pita dekoratif pojok, murni hiasan */}
       <svg
         className="corner-ribbon"
         viewBox="0 0 260 140"
@@ -17,20 +25,25 @@ export default function Sejarah() {
           fill="#F1E1C4"
           opacity="0.15"
         ></path>
-        <path d="M0,0 L190,0 Q95,55 0,28 Z" fill="#C6874A" opacity="0.3"></path>
+        <path
+          d="M0,0 L190,0 Q95,55 0,28 Z"
+          fill="#C6874A"
+          opacity="0.3"
+        ></path>
       </svg>
 
-      {/* Blok 1: Tentang Batagor (foto kiri, teks kanan) */}
       <div className="sejarah-about-inner">
         <div className="about-media">
           <Image
             className="about-photo-main"
-            src="/images/batagor4.jpeg"
-            alt="Batagor Siap Saji"
-            width={735}
-            height={925}
-            sizes="380px"
+            src="/images/batagor.jpeg"
+            alt="Ilustrasi sepiring Batagor hangat dengan saus kacang dan jeruk limau"
+            width={736}
+            height={736}
+            sizes="(max-width: 768px) 100vw, 420px"
+            priority
           />
+
           <Image
             className="about-photo-sauce"
             src="/images/sauss_kacang.jpeg"
@@ -40,25 +53,48 @@ export default function Sejarah() {
             sizes="180px"
           />
         </div>
+
         <div className="about-text">
           <h2 className="script-heading">
             <C k="aboutTitle" />
           </h2>
+
           <p>
             <C k="aboutIntro" />
           </p>
+
+          {aboutNarrative.map((item, idx) => (
+            <p key={idx}>
+              <L {...item} />
+            </p>
+          ))}
+
+          <div className="about-highlights">
+            {aboutHighlights.map((item) => (
+              <div className="about-highlight-card" key={item.label.en}>
+                <span className="about-highlight-label">
+                  <L {...item.label} />
+                </span>
+                <strong className="about-highlight-value">
+                  <L {...item.value} />
+                </strong>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* Blok 2: Sejarah Batagor (teks kiri, linimasa kanan) */}
-      <div className="sejarah-history-inner">
+      <div className="sejarah-story-inner">
+
         <div className="history-text">
           <h2 className="script-heading">
             <C k="historyTitle" />
           </h2>
+
           <p>
             <C k="historyIntro" />
           </p>
+
           {historyNarrative.map((item, idx) => (
             <p key={idx}>
               <L {...item} />
@@ -66,35 +102,87 @@ export default function Sejarah() {
           ))}
         </div>
 
-        <div className="history-timeline">
-          <div className="timeline-badge">
-            <div className="badge-circle" aria-hidden="true">
-              🥟
-            </div>
-            <span className="badge-year">
-              <L id="~ Akhir 1970-an" en="~ Late 1970s" />
-            </span>
-          </div>
+        <div className="history-illustration">
+          <Image
+            className="history-photo"
+            src="/images/gerobak.jpg"
+            alt="Pedagang batagor dengan gerobaknya"
+            width={960}
+            height={700}
+            sizes="(max-width: 768px) 100vw, 550px"
+          />
+        </div>
 
+      </div>
+
+      <div className="sejarah-timeline-section">
+        <h2 className="timeline-title">
+          <L
+            id="Perjalanan Batagor dari Masa ke Masa"
+            en="Batagor Through the Years"
+          />
+        </h2>
+
+        <div className="timeline-scroll">
           <div className="timeline-track">
-            {timeline.map((node) => (
-              <div className="timeline-node" key={node.year.en}>
-                <div className="node-circle" aria-hidden="true">
-                  {node.icon}
+
+            <div className="timeline-item">
+
+              <div className="node-circle">
+                <Image
+                  src={timelineIcons[0]}
+                  alt=""
+                  width={64}
+                  height={64}
+                />
+              </div>
+
+              <span className="node-label">
+                <L
+                  id="~ Akhir 1970-an"
+                  en="~ Late 1970s"
+                />
+              </span>
+
+              <p className="node-desc">
+                <L
+                  id="Batagor mulai dikenal di Bandung."
+                  en="Batagor began gaining recognition in Bandung."
+                />
+              </p>
+
+            </div>
+
+            {timeline.map((node, idx) => (
+              <div
+                className="timeline-item"
+                key={node.year.en}
+              >
+
+                <div className="node-circle">
+                  <Image
+                    src={timelineIcons[idx + 1] ?? timelineIcons[4]}
+                    alt=""
+                    width={64}
+                    height={64}
+                  />
                 </div>
-                <div>
-                  <span className="node-label">
-                    <L {...node.year} />
-                  </span>
-                  <p className="node-desc">
-                    <L {...node.desc} />
-                  </p>
-                </div>
+
+                <span className="node-label">
+                  <L {...node.year} />
+                </span>
+
+                <p className="node-desc">
+                  <L {...node.desc} />
+                </p>
+
               </div>
             ))}
+
           </div>
         </div>
       </div>
+
     </section>
   );
 }

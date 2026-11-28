@@ -1,10 +1,12 @@
+
+
 #sejarah {
   position: relative;
   overflow: hidden;
   background: var(--clr-bg);
 }
 
-/* Warna semua judul di halaman Pengertian/Sejarah */
+/* Warna semua judul */
 #sejarah h2,
 #sejarah h3 {
   color: var(--clr-text);
@@ -19,56 +21,62 @@
   pointer-events: none;
 }
 
-/* Font disamakan dengan halaman lain (hapus Permanent Marker) */
 .script-heading {
   font-weight: 700;
   font-size: clamp(1.9rem, 3.5vw, 2.6rem);
   letter-spacing: 0.3px;
   margin-bottom: 1rem;
+  font-family: "Fraunces", serif;
 }
 
-/* BAGIAN PENGERTIAN: gambar dan tulisan "Tentang Batagor" */
+
 .sejarah-about-inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: 0.9fr 1.15fr;
   align-items: center;
-  gap: 3rem;
-  flex-wrap: wrap;
+  gap: 3.25rem;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 4.5rem 1.5rem 3rem;
+  padding: 4.5rem 1.5rem 3.5rem;
   position: relative;
   z-index: 1;
 }
 
 .about-media,
 .about-text {
-  flex: 1 1 320px;
+  min-width: 0;
 }
 
 .about-media {
   position: relative;
   min-height: 260px;
-  max-width: 380px;
+  max-width: 420px;
+  width: 100%;
+  margin: 0 auto;
 }
 
-/* Foto utama dibikin sudut organik biar nggak kaku kayak kotak */
 .about-photo-main {
   width: 100%;
-  height: 350px;
+  height: 390px;
   object-fit: cover;
   border-radius: 36px 14px 36px 14px;
   border: 4px solid var(--clr-border);
   transform: rotate(-2deg);
   box-shadow: var(--shadow-soft);
+  display: block;
+  transition: transform 0.3s ease;
 }
 
-/* Foto saus kacang dibikin bulat biar variatif */
+.about-photo-main:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
 .about-photo-sauce {
   position: absolute;
   bottom: -18px;
   right: -18px;
-  width: 145px;
-  height: 145px;
+  width: 150px;
+  height: 150px;
   object-fit: cover;
   border-radius: 50%;
   box-shadow: 0 10px 22px rgba(64, 42, 25, 0.22);
@@ -78,27 +86,56 @@
 .about-text p {
   color: var(--clr-text-soft);
   line-height: 1.75;
+  margin-bottom: 1rem;
 }
 
-/* BAGIAN SEJARAH: tulisan sejarah dan timeline */
-.sejarah-history-inner {
+.about-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 1.35rem;
+}
+
+.about-highlight-card {
+  background: var(--clr-card);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
+  gap: 0.25rem;
+  box-shadow: 0 3px 10px rgba(64, 42, 25, 0.05);
+}
+
+.about-highlight-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--clr-accent-dark);
+}
+
+.about-highlight-value {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--clr-text);
+  line-height: 1.35;
+}
+
+.sejarah-story-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
   gap: 3rem;
-  flex-wrap: wrap;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 2rem 1.5rem 4.5rem;
+  padding: 2rem 1.5rem 3.5rem;
   position: relative;
   z-index: 1;
 }
 
 .history-text {
-  flex: 1 1 320px;
-}
-
-.history-timeline {
-  flex: 1.2 1 360px;
+  min-width: 0;
 }
 
 .history-text p {
@@ -111,117 +148,211 @@
   margin-bottom: 0;
 }
 
-/* BADGE AWAL TIMELINE (~ Akhir 1970-an) */
-.timeline-badge {
+/* Tempat gambar gerobak */
+
+.history-illustration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Gambar gerobak */
+
+.history-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: contain;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+
+/* Pembungkus timeline */
+
+.sejarah-timeline-section {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 4.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Judul timeline */
+
+.timeline-title {
+  font-family: "Fraunces", serif;
+  font-weight: 700;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
   text-align: center;
   margin-bottom: 2rem;
 }
 
-.badge-circle {
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  background: var(--clr-accent);
-  border: 4px double var(--clr-bg);
-  box-shadow: var(--shadow-soft);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 0.6rem;
-  font-size: 2rem;
+/* Area scroll timeline */
+
+.timeline-scroll {
+  width: 100%;
+  overflow-x: auto;
+  padding: 0.5rem 0 1.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--clr-accent) transparent;
+  -webkit-overflow-scrolling: touch;
 }
 
-.badge-year {
-  display: inline-block;
-  background: var(--clr-accent-dark);
-  color: #fff7ec;
-  padding: 0.35rem 1rem;
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 0.85rem;
-}
+/* Susunan lima item secara horizontal */
 
-/* TIMELINE ZIG-ZAG KIRI-KANAN */
 .timeline-track {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  min-width: 850px;
+  gap: 0;
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 1.6rem;
-  padding: 0.5rem 0;
 }
 
-/* Garis putus-putus di tengah */
+/* Garis lurus penghubung ikon */
+
 .timeline-track::before {
   content: "";
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  border-left: 3px dashed var(--clr-border);
+  top: 42px;
+  left: 10%;
+  right: 10%;
+  height: 3px;
+  background: var(--clr-accent-dark);
+  border-radius: 999px;
+  z-index: 0;
 }
 
-.timeline-node {
-  position: relative;
+/* Setiap item timeline */
+
+.timeline-item {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.85rem;
-  width: 50%;
-  padding: 0 1rem;
+  text-align: center;
+  padding: 0 0.7rem;
+  position: relative;
   z-index: 1;
+  min-width: 0;
 }
 
-/* Item ganjil (1980-an, 2000-an) di sisi KIRI */
-.timeline-node:nth-child(odd) {
-  align-self: flex-start;
-  flex-direction: row-reverse;
-  text-align: right;
-}
-
-/* Item genap (1990-an, Kini) di sisi KANAN */
-.timeline-node:nth-child(even) {
-  align-self: flex-end;
-  flex-direction: row;
-  text-align: left;
-}
-
-/* Kotak teks tiap item timeline biar rapi */
-.timeline-node > div:last-child {
-  background: var(--clr-card);
-  border: 1px solid var(--clr-border);
-  padding: 0.75rem 1rem;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-soft);
-}
+/* Lingkaran background ikon */
 
 .node-circle {
+  width: 86px;
+  height: 86px;
   flex-shrink: 0;
-  width: 52px;
-  height: 52px;
   border-radius: 50%;
-  background: linear-gradient(
-    145deg,
-    var(--clr-accent),
-    var(--clr-accent-dark)
-  );
+  background: var(--clr-bg-soft);
   border: 3px solid var(--clr-bg);
   box-shadow: var(--shadow-soft);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.25rem;
+  margin-bottom: 0.65rem;
+  overflow: hidden;
 }
+
+/* Gambar ikon PNG */
+
+.node-circle img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Label tahun */
 
 .node-label {
-  display: block;
-  color: var(--clr-text);
+  display: inline-block;
+  background: var(--clr-accent-dark);
+  color: #fff7ec;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
   font-weight: 700;
-  margin-bottom: 0.2rem;
+  font-size: 0.9rem;
+  margin-bottom: 0.65rem;
+  white-space: nowrap;
 }
 
+/* Deskripsi tahun */
+
 .node-desc {
-  margin: 0;
   color: var(--clr-text-soft);
-  font-size: 0.85rem;
-  line-height: 1.5;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  margin: 0;
+  max-width: 190px;
+}
+
+
+@media (max-width: 900px) {
+  .sejarah-story-inner {
+    gap: 2rem;
+  }
+}
+
+
+@media (max-width: 768px) {
+
+  /* Bagian Tentang Batagor */
+
+  .sejarah-about-inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-top: 3rem;
+  }
+
+  .about-highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .about-media {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .about-text {
+    width: 100%;
+  }
+
+  /* Bagian Sejarah */
+
+  .sejarah-story-inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-top: 1.5rem;
+  }
+
+  .history-photo {
+    max-height: 350px;
+  }
+
+  /* Bagian Timeline */
+
+  .timeline-title {
+    text-align: left;
+  }
+}
+
+
+@media (max-width: 440px) {
+
+  .about-photo-main {
+    height: 270px;
+  }
+
+  .about-photo-sauce {
+    width: 110px;
+    height: 110px;
+    right: -8px;
+  }
+
+  .history-photo {
+    max-height: 280px;
+  }
 }

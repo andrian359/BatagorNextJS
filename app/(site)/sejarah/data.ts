@@ -55,3 +55,29 @@ export const historyNarrative = [
     en: "Behind its delicious taste, Batagor also reflects the culinary acculturation of Chinese and Sundanese influences in Bandung. Traditional Chinese fish paste and tofu dumpling techniques blend harmoniously with peanut sauce and sweet soy sauce beloved by locals.",
   },
 ];
+
+export const aboutNarrative = [
+  {
+    id: "Ciri khas utama Batagor terletak pada kontras teksturnya: kulit pangsit dan tahu yang digoreng garing keemasan di luar, namun tetap kenyal dan lembut di bagian dalam karena isian adonan ikan tenggiri berbumbu bawang putih.",
+    en: "Batagor's signature appeal lies in its contrasting textures: golden, crispy fried wonton skin and tofu on the outside, paired with a springy, tender garlic-seasoned mackerel fish paste inside.",
+  },
+  {
+    id: "Hidangan ini umumnya dipotong-potong selagi hangat lalu disiram saus kacang sangrai yang gurih manis, kecap manis, sambal cabai, serta perasan jeruk limau segar yang menyeimbangkan rasa.",
+    en: "It is typically cut into bite-sized pieces while warm and generously topped with savory-sweet roasted peanut sauce, sweet soy sauce, chili paste, and a fresh squeeze of kaffir lime.",
+  },
+];
+
+export const aboutHighlights = [
+  {
+    label: { id: "Asal Daerah", en: "Origin" },
+    value: { id: "Bandung, Jawa Barat", en: "Bandung, West Java" },
+  },
+  {
+    label: { id: "Bahan Utama", en: "Main Ingredients" },
+    value: { id: "Ikan Tenggiri, Tahu & Pangsit", en: "Mackerel, Tofu & Wonton" },
+  },
+  {
+    label: { id: "Sajian Khas", en: "Signature Serving" },
+    value: { id: "Saus Kacang, Kecap & Limau", en: "Peanut Sauce, Soy & Lime" },
+  },
+];
