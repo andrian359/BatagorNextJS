@@ -37,6 +37,7 @@
   font-size: 0.95rem;
   font-weight: 600;
   color: #fff7ec;
+  position: relative;
   transition:
     background 0.2s ease,
     color 0.2s ease;
@@ -51,6 +52,24 @@
 .nav-link.active {
   background: var(--clr-accent-dark);
   color: #fff7ec;
+}
+
+.nav-link:not(.active)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0.2rem;
+  width: 0;
+  height: 2px;
+  background: var(--clr-accent);
+  transition:
+    width 0.25s ease,
+    left 0.25s ease;
+}
+
+.nav-link:not(.active):hover::after {
+  width: 40%;
+  left: 30%;
 }
 
 /* Navigasi Kanan & Pilihan Bahasa */

@@ -1,5 +1,3 @@
-
-
 #sejarah {
   position: relative;
   overflow: hidden;
@@ -28,7 +26,6 @@
   margin-bottom: 1rem;
   font-family: "Fraunces", serif;
 }
-
 
 .sejarah-about-inner {
   display: grid;
@@ -105,6 +102,16 @@
   flex-direction: column;
   gap: 0.25rem;
   box-shadow: 0 3px 10px rgba(64, 42, 25, 0.05);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.about-highlight-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-soft);
+  border-color: var(--clr-accent);
 }
 
 .about-highlight-label {
@@ -169,7 +176,6 @@
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-soft);
 }
-
 
 /* Pembungkus timeline */
 
@@ -254,6 +260,7 @@
   justify-content: center;
   margin-bottom: 0.65rem;
   overflow: hidden;
+  transition: transform 0.25s ease;
 }
 
 /* Gambar ikon PNG */
@@ -289,16 +296,13 @@
   max-width: 190px;
 }
 
-
 @media (max-width: 900px) {
   .sejarah-story-inner {
     gap: 2rem;
   }
 }
 
-
 @media (max-width: 768px) {
-
   /* Bagian Tentang Batagor */
 
   .sejarah-about-inner {
@@ -339,9 +343,7 @@
   }
 }
 
-
 @media (max-width: 440px) {
-
   .about-photo-main {
     height: 270px;
   }
